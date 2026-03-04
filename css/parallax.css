@@ -1,0 +1,350 @@
+/* =====================================================
+   PARALLAX.CSS  —  Web Spirel Parallax Layer System
+   =====================================================
+   All parallax movement is driven by parallax.js via
+   CSS custom properties / inline transforms.
+   Uses will-change + translateZ(0) for GPU compositing.
+===================================================== */
+
+/* ---------- Global parallax element base ---------- */
+.px-layer {
+    will-change: transform;
+    transform: translateZ(0);
+    pointer-events: none;
+}
+
+/* =====================================================
+   1. HERO SECTION — depth layers
+===================================================== */
+
+/* Semi-transparent mesh grid that drifts slowly */
+.hero-section::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    will-change: transform;
+    transform: translateZ(0);
+    z-index: 0;
+}
+
+/* Make sure hero content sits above layers */
+.hero-section .container {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-wave {
+    position: absolute;
+    z-index: 3;
+}
+
+/* Parallax floating orbs inside hero */
+.hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    pointer-events: none;
+    will-change: transform;
+    transform: translateZ(0);
+    z-index: 1;
+}
+
+.hero-orb-1 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(155, 225, 93, 0.18), transparent 65%);
+    top: 10%;
+    left: -100px;
+}
+
+.hero-orb-2 {
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, rgba(117, 151, 222, 0.2), transparent 65%);
+    bottom: 15%;
+    right: -60px;
+}
+
+.hero-orb-3 {
+    width: 220px;
+    height: 220px;
+    background: radial-gradient(circle, rgba(225, 119, 93, 0.15), transparent 65%);
+    top: 40%;
+    left: 55%;
+}
+
+/* Hero text parallax wrapper */
+.hero-section h1,
+.hero-section .lead,
+.hero-section .btn {
+    position: relative;
+    z-index: 2;
+    will-change: transform, opacity;
+    transform: translateZ(0);
+}
+
+/* =====================================================
+   2. FLOATING PARTICLES — site-wide canvas overlay
+===================================================== */
+#px-particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.45;
+}
+
+/* =====================================================
+   3. ABOUT SECTION — image drift
+===================================================== */
+.about-section {
+    position: relative;
+    overflow: hidden;
+}
+
+.about-section .img-fluid {
+    will-change: transform;
+    transform: translateZ(0);
+    transition: transform 0.1s linear;
+}
+
+/* Decorative shape behind the about image */
+.about-shape {
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(43, 16, 85, 0.07), transparent 70%);
+    right: -60px;
+    top: 50%;
+    transform: translateY(-50%) translateZ(0);
+    will-change: transform;
+    pointer-events: none;
+    filter: blur(50px);
+}
+
+/* =====================================================
+   4. METHODOLOGY SECTION — floating geometric shapes
+===================================================== */
+.methodology-section {
+    position: relative;
+}
+
+/* Triangle top-right */
+.method-shape-1 {
+    position: absolute;
+    top: 60px;
+    right: 80px;
+    width: 90px;
+    height: 90px;
+    border: 3px solid rgba(43, 16, 85, 0.1);
+    border-radius: 18px;
+    transform: rotate(20deg) translateZ(0);
+    will-change: transform;
+    pointer-events: none;
+    animation: methodShapeSpin 18s linear infinite;
+}
+
+/* Circle bottom-left */
+.method-shape-2 {
+    position: absolute;
+    bottom: 140px;
+    left: 60px;
+    width: 55px;
+    height: 55px;
+    border: 2px solid rgba(117, 151, 222, 0.18);
+    border-radius: 50%;
+    transform: translateZ(0);
+    will-change: transform;
+    pointer-events: none;
+    animation: methodShapeSpin 12s linear infinite reverse;
+}
+
+/* Tiny dot cluster */
+.method-shape-3 {
+    position: absolute;
+    top: 50%;
+    left: 5%;
+    width: 8px;
+    height: 8px;
+    background: rgba(155, 225, 93, 0.3);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 12px rgba(155, 225, 93, 0.06),
+        0 0 0 24px rgba(155, 225, 93, 0.03);
+    pointer-events: none;
+    will-change: transform;
+}
+
+@keyframes methodShapeSpin {
+    from {
+        transform: rotate(0deg) translateZ(0);
+    }
+
+    to {
+        transform: rotate(360deg) translateZ(0);
+    }
+}
+
+/* =====================================================
+   5. STATS SECTION — extra parallax blobs
+===================================================== */
+.stats-section {
+    position: relative;
+}
+
+.stats-px-blob {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(80px);
+    will-change: transform;
+    transform: translateZ(0);
+}
+
+.stats-px-blob-1 {
+    width: 300px;
+    height: 300px;
+    background: rgba(155, 225, 93, 0.08);
+    top: 30%;
+    left: 50%;
+}
+
+/* =====================================================
+   6. WHY CHOOSE US — parallax ring decorators
+===================================================== */
+.wc-ring {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    will-change: transform;
+    transform: translateZ(0);
+}
+
+.wc-ring-1 {
+    width: 200px;
+    height: 200px;
+    border: 2px dashed rgba(43, 16, 85, 0.08);
+    top: 80px;
+    right: 100px;
+    animation: wc-ring-spin 22s linear infinite;
+}
+
+.wc-ring-2 {
+    width: 130px;
+    height: 130px;
+    border: 2px solid rgba(117, 151, 222, 0.1);
+    bottom: 120px;
+    left: 80px;
+    animation: wc-ring-spin 16s linear infinite reverse;
+}
+
+@keyframes wc-ring-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =====================================================
+   7. TESTIMONIALS — extra parallax stars / shapes
+===================================================== */
+.tm-star-shape {
+    position: absolute;
+    pointer-events: none;
+    will-change: transform;
+    transform: translateZ(0);
+    color: rgba(155, 225, 93, 0.15);
+    font-size: 80px;
+    font-variation-settings: 'FILL' 1;
+    line-height: 1;
+    user-select: none;
+}
+
+.tm-star-shape-1 {
+    top: 20%;
+    left: 3%;
+}
+
+.tm-star-shape-2 {
+    bottom: 18%;
+    right: 4%;
+    font-size: 55px;
+    color: rgba(225, 119, 93, 0.12);
+}
+
+/* =====================================================
+   8. SCROLL-TRIGGERED FADE-IN ANIMATION
+===================================================== */
+.px-reveal {
+    opacity: 0;
+    transform: translateY(38px) translateZ(0);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+    will-change: opacity, transform;
+}
+
+.px-reveal.px-visible {
+    opacity: 1;
+    transform: translateY(0) translateZ(0);
+}
+
+/* Stagger delays for children */
+.px-reveal-d1 {
+    transition-delay: 0.10s;
+}
+
+.px-reveal-d2 {
+    transition-delay: 0.20s;
+}
+
+.px-reveal-d3 {
+    transition-delay: 0.30s;
+}
+
+.px-reveal-d4 {
+    transition-delay: 0.40s;
+}
+
+.px-reveal-d5 {
+    transition-delay: 0.50s;
+}
+
+.px-reveal-d6 {
+    transition-delay: 0.60s;
+}
+
+/* =====================================================
+   9. REDUCED MOTION — respect user preference
+===================================================== */
+@media (prefers-reduced-motion: reduce) {
+
+    .px-layer,
+    .hero-orb,
+    .about-shape,
+    .method-shape-1,
+    .method-shape-2,
+    .stats-px-blob,
+    .wc-ring,
+    .tm-star-shape,
+    .px-reveal {
+        animation: none !important;
+        transform: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+    }
+
+    #px-particles {
+        display: none;
+    }
+}
